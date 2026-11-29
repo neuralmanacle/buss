@@ -24,3 +24,8 @@ target_compile_options(buss_core
         -Wextra
         -Wpedantic
 )
+
+set_target_properties(buss_core PROPERTIES
+
+    CXX_EXTENSIONS OFF
+)
