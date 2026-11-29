@@ -1,0 +1,89 @@
+
+# Name displayed in the GitHub Actions interface.
+name: Buss CI
+
+# Specify the events that trigger this workflow.
+on:
+
+  # Run validation whenever commits are pushed.
+  push:
+
+  # Run validation whenever pull requests are updated.
+  pull_request:
+
+# Define the automated validation jobs.
+jobs:
+
+  # Main cross-platform build and test job.
+  build:
+
+    # Configure multiple build combinations.
+    strategy:
+
+      # Continue other jobs even if one combination fails.
+      fail-fast: false
+
+      # Generate jobs from the following combinations.
+      matrix:
+
+        # Validate both Linux and macOS.
+        os: [ubuntu-latest, macos-latest]
+
+        # Validate both Debug and Release builds.
+        config: [Debug, Release]
+
+    # Select the operating system for this job.
+    runs-on: ${{ matrix.os }}
+
+    # Define the sequence of operations.
+    steps:
+
+      # Download the repository into the CI environment.
+      - uses: actions/checkout@v4
+
+      # Generate the CMake build configuration.
+      - name: Configure
+
+        # Use the build type selected by the matrix.
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=${{ matrix.config }}
+
+      # Compile the application and test executables.
+      - name: Build
+
+        # Use available CPU cores for parallel compilation.
+        run: cmake --build build --parallel
+
+      # Execute the automated test suite.
+      - name: Test
+
+        # Display detailed output if any test fails.
+        run: ctest --test-dir build --output-on-failure
+
+  # Dedicated memory safety validation job.
+  sanitizers:
+
+    # Execute this job on Linux.
+    runs-on: ubuntu-latest
+
+    # Define the sanitizer validation operations.
+    steps:
+
+      # Download the repository.
+      - uses: actions/checkout@v4
+
+      # Configure a Debug build with sanitizers enabled.
+      - name: Configure
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=Debug
+          -DBUSS_ENABLE_SANITIZERS=ON
+
+      # Compile the instrumented source code.
+      - name: Build
+        run: cmake --build build --parallel
+
+      # Execute all tests under sanitizer instrumentation.
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
