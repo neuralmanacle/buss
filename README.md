@@ -1,4 +1,4 @@
-<img src="buss_logo.png" alt="Buss Logo" width="100">
+<img src="buss_logo_inv.png" alt="Buss Logo" width="100">
 
 # Buss
 
