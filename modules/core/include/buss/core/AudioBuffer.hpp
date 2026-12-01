@@ -26,10 +26,10 @@ namespace buss::core
         [[nodiscard]]
         std::size_t sampleCount() const noexcept;
         [[nodiscard]]
-        std:size_t sizeInBytes() const noexcept;
-        
+        std::size_t sizeInBytes() const noexcept;
+        [[nodiscard]]
         Sample& at(FrameCount frame, ChannelCount channel);
-        
+        [[nodiscard]]
         const Sample& at(FrameCount frame, ChannelCount channel) const;
         
         [[nodiscard]]
@@ -46,6 +46,6 @@ namespace buss::core
         AudioFormat format_;
         FrameCount frames_;
         
-        std::vector<Samples> samples_;
+        std::vector<Sample> samples_;
     };
 }

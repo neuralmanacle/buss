@@ -125,12 +125,12 @@ TEST(AudioBufferTest, BoundsChecking)
 
     // Frame 256 is outside the valid range.
     EXPECT_THROW(
-        buffer.at(256, 0),
+        static_cast<void>(buffer.at(256, 0)),
         std::out_of_range);
 
     // Channel 2 is invalid for stereo audio.
     EXPECT_THROW(
-        buffer.at(0, 2),
+        static_cast<void>(buffer.at(0, 2)),
         std::out_of_range);
 }
 

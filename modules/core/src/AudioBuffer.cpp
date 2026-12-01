@@ -1,5 +1,5 @@
 #include <buss/core/AudioBuffer.hpp>
-#include <algorith>
+#include <algorithm>
 #include <limits>
 #include <stdexcept>
 
@@ -18,7 +18,7 @@ namespace buss::core
         {
             throw std::invalid_argument(
                                         "Invalid audio format"
-                                        )
+                                        );
         }
         
         if (format_.sampleFormat != SampleFormat::Float32)
@@ -90,12 +90,18 @@ namespace buss::core
         return samples_[index(frame, channel)];
     }
 
-    const Sample& AudioBuffer::at(FrameCount frame, ChannelCount channel)
+    const Sample& AudioBuffer::at(FrameCount frame, ChannelCount channel) const
     {
         return samples_[index(frame, channel)];
     }
 
     std::span<Sample> AudioBuffer::samples() noexcept
+    {
+        return samples_;
+    }
+
+    // Return a read-only view of the underlying sample storage.
+    std::span<const Sample> AudioBuffer::samples() const noexcept
     {
         return samples_;
     }

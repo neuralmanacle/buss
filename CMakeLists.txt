@@ -6,6 +6,8 @@ project(Buss
     LANGUAGES C CXX
 )
 
+include(CTest)
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -26,4 +28,9 @@ add_subdirectory(modules/core)
 
 if(BUSS_BUILD_CLI)
     add_subdirectory(apps/buss-cli)
+endif()
+
+# Register automated tests.
+if(BUILD_TESTING)
+    add_subdirectory(tests)
 endif()

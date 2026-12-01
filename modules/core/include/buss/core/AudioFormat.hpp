@@ -18,13 +18,13 @@ namespace buss::core
         ChannelCount channels = kDefaultChannelCount;
         SampleFormat sampleFormat = SampleFormat::Float32;
         
-        [[no discard]]
+        [[nodiscard]]
         constexpr bool isValid() const noexcept
         {
             return sampleRate > 0 && channels > 0 && bytesPerSample() > 0;
         }
         
-        [[no discard]]
+        [[nodiscard]]
         constexpr std::size_t bytesPerSample() const noexcept
         {
             switch (sampleFormat)
@@ -32,13 +32,13 @@ namespace buss::core
                 case SampleFormat::Int16: return 2;
                 case SampleFormat::Int24: return 3;
                 case SampleFormat::Int32: return 4;
-                case SampleFormat::Float32 return 4;
+                case SampleFormat::Float32: return 4;
             }
             
             return 0;
         }
         
-        [[no discard]]
+        [[nodiscard]]
         constexpr std::uint64_t bytesPerFrame() const noexcept
         {
             return static_cast<std::uint64_t>(channels) * bytesPerSample();
