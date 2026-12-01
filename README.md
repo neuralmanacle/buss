@@ -83,4 +83,6 @@ Portable core, explicit ownership, bounded real-time work, automated tests, repr
 
 [Neural Manacle](https://www.neuralmanacle.blog/) · [Contact](mailto:neuralmanacle@gmail.com)
 
-License: not yet specified; do not assume open-source reuse permissions.
+## License
+
+Buss is licensed under the [MIT License](LICENSE).
