@@ -1,6 +1,15 @@
 
 # Changelog
 
+## [Unreleased]
+
+### Documentation
+
+- Expanded planned scope to embedded audio systems and middleware.
+- Added ten-phase roadmap, architecture, requirements, learning, testing, performance and platform documentation.
+- Updated foundation status; no source changes.
+
+
 ## [0.1.0] - Foundation
 
 ### Added
