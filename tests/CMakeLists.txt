@@ -31,6 +31,7 @@ add_executable(buss_tests
 
     # Tests for audio buffer behaviour.
     AudioBufferTests.cpp
+    OscillatorTests.cpp
 )
 
 # Link the test executable with its dependencies.
@@ -39,6 +40,7 @@ target_link_libraries(buss_tests
 
         # Library containing the code being tested.
         Buss::Core
+        Buss::DSP
 
         # GoogleTest library with a predefined main().
         GTest::gtest_main
