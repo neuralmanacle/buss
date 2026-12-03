@@ -25,6 +25,7 @@ if(BUSS_BUILD_TESTS)
 endif()
 
 add_subdirectory(modules/core)
+add_subdirectory(modules/dsp)
 
 if(BUSS_BUILD_CLI)
     add_subdirectory(apps/buss-cli)
