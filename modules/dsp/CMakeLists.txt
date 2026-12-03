@@ -1,0 +1,6 @@
+add_library(buss_dsp STATIC src/Oscillator.cpp)
+add_library(Buss::DSP ALIAS buss_dsp)
+target_include_directories(buss_dsp PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_link_libraries(buss_dsp PUBLIC Buss::Core)
+target_compile_features(buss_dsp PUBLIC cxx_std_20)
+target_compile_options(buss_dsp PRIVATE -Wall -Wextra -Wpedantic)
