@@ -32,6 +32,7 @@ add_executable(buss_tests
     # Tests for audio buffer behaviour.
     AudioBufferTests.cpp
     OscillatorTests.cpp
+    ProcessingTests.cpp
 )
 
 # Link the test executable with its dependencies.
